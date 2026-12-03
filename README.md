@@ -4,7 +4,7 @@
 
 Camiye, derse, toplantıya ya da kütüphaneye girerken telefonu sessize almayı unutmak yok; çıkarken açmayı unutmak da yok. MuteSpot, haritada çizdiğiniz alanları ve kurduğunuz saat kurallarını takip eder; telefonun sesini sizin yerinize yönetir ve iş bitince her şeyi eski haline getirir.
 
-> **Durum:** Aktif geliştirmede · Sürüm 0.1 · Android 8.0 ve üzeri · Türkçe arayüz
+> **Durum:** Aktif geliştirmede · Sürüm 0.1 · Android 8.0 ve üzeri · Türkçe arayüz · Xiaomi, Samsung, Oppo, Realme, OnePlus, Huawei, Honor, Vivo, Tecno, Infinix ve diğer Android telefonlar
 
 ---
 
@@ -58,18 +58,30 @@ Camiye, derse, toplantıya ya da kütüphaneye girerken telefonu sessize almayı
 ```
 
 - **Pil dostu konum:** Uygulama sürekli GPS açık tutmaz. Android'in yerleşik **coğrafi sınır** (geofence) servisine alanları bir kez bildirir; telefon alana girip çıktığında sistem uygulamayı uyandırır. Ek olarak, başka uygulamaların zaten aldığı konumları **pasif** olarak dinler.
+- **Google hizmeti olmayan telefonlar:** Yeni Huawei modelleri gibi Google Play Hizmetleri bulunmayan cihazlarda uygulama bunu kendisi fark eder ve **yedek konum takibine** geçer: Android'in kendi konum servisinden birkaç dakikada bir pil dostu ağ konumu alır, alana giriş-çıkışı kendisi hesaplar. Bekleme süresi ve çokgen kontrolü aynen çalışır.
 - **Dakikası dakikasına saat kuralları:** Her kural için bir sonraki başlangıç/bitiş anı hesaplanır ve yalnızca **tek bir tam zamanlı alarm** kurulur. Arada uygulama hiç çalışmaz.
 - **Karar motoru:** O an geçerli olan tüm sebepleri (alanlar, saat kuralları, duraklatma, bugünlük kapatma) bir araya getirip tek bir sonuç üretir. Birden fazla sebep varsa en güçlü mod kazanır; son sebep bittiğinde telefon **sizin bıraktığınız haline** döner.
 - **Saygılı davranış:** Siz sessizdeyken sesi elle açarsanız uygulama inat etmez; sizin kararınıza uyar.
 - **Yeniden başlatmaya dayanıklı:** Telefon yeniden açıldığında ya da uygulama arka plandan kapatıldığında kurallar ve alanlar kendiliğinden yeniden kurulur.
-- **Üretici ayarları:** Xiaomi / HyperOS gibi pil kısıtlaması sert olan cihazlarda kurulum ekranı gerekli ayarları tek tek gösterir.
+- **Markaya göre kurulum:** Uygulama telefonun markasını **kendisi algılar**; seçim yapmanız gerekmez. Pil kısıtlaması sert olan cihazlarda kurulum ekranı o markaya özel ayarları (otomatik başlatma, pil tasarrufu, uygulamayı kilitleme) tek tek gösterir ve doğru ayar sayfasını açar.
+
+| Marka | Kurulum ekranında |
+|---|---|
+| Xiaomi, Redmi, POCO (HyperOS / MIUI) | Otomatik başlatma, pil tasarrufu, son uygulamalarda kilitleme, sessizde titreşim ve medya sesi ayarı |
+| Samsung (One UI) | Uyutulan uygulamalardan çıkarma, pil kullanımını kısıtlamasız yapma |
+| Oppo, Realme, OnePlus (ColorOS) | Otomatik başlatma, arka plan izni, kilitleme |
+| Huawei (EMUI / HarmonyOS) | Uygulama başlatma ayarı, kilitleme |
+| Honor (MagicOS) | Uygulama başlatma ayarı, kilitleme |
+| Vivo, iQOO (OriginOS / Funtouch) | Otomatik başlatma, yüksek arka plan güç tüketimi |
+| Tecno, Infinix, itel (HiOS / XOS) | Otomatik başlatma, pil yöneticisi |
+| Diğerleri (Pixel, Motorola, Nokia…) | Yalnızca Android'in standart pil ayarı |
 
 ---
 
 ## Gizlilik
 
 - **Hesap yok, sunucu yok, reklam yok, takip yok.** Tüm alanlar, kurallar ve geçmiş yalnızca telefonunuzda saklanır.
-- İnternet yalnızca **harita görüntüleri** (OpenFreeMap, Esri uydu) ve **adres arama** (Android'in yerleşik adres servisi) için kullanılır.
+- İnternet yalnızca **harita görüntüleri** (OpenFreeMap, Esri uydu) ve **adres arama** için kullanılır. Adres arama Android'in yerleşik adres servisiyle yapılır; bu servis olmayan telefonlarda OpenStreetMap (Nominatim) kullanılır ve oraya yalnızca yazdığınız arama metni gider.
 - Konumunuz hiçbir yere gönderilmez.
 
 ### İzinler ve neden gerektikleri
@@ -106,7 +118,8 @@ Her sürüm aynı anahtarla imzalanır; yeni sürüm eskisinin üzerine verileri
 | Dil | Kotlin |
 | Arayüz | Jetpack Compose, Material 3 |
 | Harita | MapLibre, OpenFreeMap (açık / koyu), Esri uydu görüntüsü |
-| Konum | Google Play Hizmetleri Geofencing + pasif konum |
+| Konum | Google Play Hizmetleri Geofencing + pasif konum; Google hizmeti yoksa Android LocationManager ile yazılım geofence'i |
+| Adres arama | Android Geocoder; yoksa OpenStreetMap Nominatim |
 | Zamanlama | AlarmManager (tam zamanlı alarm), WorkManager |
 | Veri | Room (SQLite), DataStore |
 | Bağımlılık yönetimi | Hilt |
@@ -114,14 +127,15 @@ Her sürüm aynı anahtarla imzalanır; yeni sürüm eskisinin üzerine verileri
 | Ses kontrolü | AudioManager + Android Rahatsız Etmeyin kuralları (ZenPolicy) |
 
 - Karar motoru, zamanlama ve geometri hesapları (nokta-çokgen içinde mi, daire mesafesi, KML okuma) Android'den bağımsız **saf Kotlin** modülde yazıldı ve **birim testleriyle** doğrulanır.
-- Uygulama Xiaomi HyperOS 3 / Android 16 üzerinde gerçek kullanımla test edilmektedir.
+- Uygulama Xiaomi HyperOS 3 / Android 16 üzerinde gerçek kullanımla test edilmektedir. Google hizmeti olmayan telefonlardaki yedek konum takibi, Google hizmetsiz Android emülatöründe denenmiştir.
 
 ---
 
 ## Bilinen sınırlamalar
 
 - Konum servisi kapalıysa konum alanları çalışmaz (saat kuralları çalışmaya devam eder); uygulama bunu bildirimle haber verir.
-- Bazı üreticiler (özellikle Xiaomi) arka plan uygulamalarını sert kısıtlar; kurulum ekranındaki adımların tamamlanması önemlidir.
+- Bazı üreticiler (özellikle Xiaomi, Huawei, Oppo, Vivo) arka plan uygulamalarını sert kısıtlar; kurulum ekranındaki adımların tamamlanması önemlidir. Markaya özel ayar sayfaları telefon modeline ve yazılım sürümüne göre değişebilir; sayfa bulunamazsa uygulama bilgileri sayfası açılır.
+- Google hizmeti olmayan telefonlarda alana giriş birkaç dakika gecikebilir ve pil kullanımı biraz daha fazla olabilir.
 - Çok küçük alanlarda (birkaç metre) konum hassasiyeti nedeniyle gecikme olabilir.
 
 ---
