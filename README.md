@@ -4,7 +4,7 @@
 
 Camiye, derse, toplantıya ya da kütüphaneye girerken telefonu sessize almayı unutmak yok; çıkarken açmayı unutmak da yok. MuteSpot, haritada çizdiğiniz alanları ve kurduğunuz saat kurallarını takip eder; telefonun sesini sizin yerinize yönetir ve iş bitince her şeyi eski haline getirir.
 
-> **Durum:** Aktif geliştirmede · Sürüm 0.1 · Android 8.0 ve üzeri · Türkçe arayüz · Xiaomi, Samsung, Oppo, Realme, OnePlus, Huawei, Honor, Vivo, Tecno, Infinix ve diğer Android telefonlar
+> **Durum:** Aktif geliştirmede · Sürüm 0.1 · Android 8.0 ve üzeri · 64 ve 32 bit telefonlar · Türkçe arayüz · Xiaomi, Samsung, Oppo, Realme, OnePlus, Huawei, Honor, Vivo, Tecno, Infinix ve diğer Android telefonlar
 
 ---
 
@@ -46,6 +46,11 @@ Camiye, derse, toplantıya ya da kütüphaneye girerken telefonu sessize almayı
 - Tüm alan ve kuralları **dosyaya yedekleme / geri yükleme**.
 - Google Haritalar'dan **KML içe aktarma**.
 
+### 🔄 Güncelleme ve hata bildirme
+- **Yeni sürüm haberi:** Uygulama günde bir kez bu sayfaya bakar; yeni sürüm çıkınca bildirim gösterir, tek dokunuşla indirme sayfası açılır. Ayarlardan kapatılabilir.
+- **Hata bildir:** Ayarlar → Hata bildir ekranı, telefon modelini, Android sürümünü ve izinlerin durumunu içeren hazır bir metinle bu sayfada yeni bir sorun kaydı açar. Gönderilmeden önce metni görüp değiştirebilirsiniz.
+- **Çökme kaydı:** Uygulama beklenmedik şekilde kapanırsa hatanın teknik ayrıntısı **yalnızca telefonda** saklanır; bir sonraki açılışta bildirmek isteyip istemediğiniz sorulur. Kendiliğinden hiçbir yere gönderilmez.
+
 ---
 
 ## Nasıl çalışır
@@ -82,6 +87,8 @@ Camiye, derse, toplantıya ya da kütüphaneye girerken telefonu sessize almayı
 
 - **Hesap yok, sunucu yok, reklam yok, takip yok.** Tüm alanlar, kurallar ve geçmiş yalnızca telefonunuzda saklanır.
 - İnternet yalnızca **harita görüntüleri** (OpenFreeMap, Esri uydu) ve **adres arama** için kullanılır. Adres arama Android'in yerleşik adres servisiyle yapılır; bu servis olmayan telefonlarda OpenStreetMap (Nominatim) kullanılır ve oraya yalnızca yazdığınız arama metni gider.
+- **Güncelleme denetimi** günde bir kez GitHub'ın herkese açık sürüm adresine bakar; bu sırada hiçbir bilginiz gönderilmez. Ayarlardan kapatılabilir.
+- Hata raporları yalnızca siz **"GitHub'da bildir"**e basarsanız ve sizin onayınızla gönderilir; konum, alan adları, kişiler ve arama kaydı rapora hiçbir zaman eklenmez.
 - Konumunuz hiçbir yere gönderilmez.
 
 ### İzinler ve neden gerektikleri
@@ -123,6 +130,7 @@ Her sürüm aynı anahtarla imzalanır; yeni sürüm eskisinin üzerine verileri
 | Zamanlama | AlarmManager (tam zamanlı alarm), WorkManager |
 | Veri | Room (SQLite), DataStore |
 | Bağımlılık yönetimi | Hilt |
+| Güncelleme denetimi | GitHub Releases API (günde bir, WorkManager) |
 | Namaz vakti | adhan2 (Diyanet yöntemi) |
 | Ses kontrolü | AudioManager + Android Rahatsız Etmeyin kuralları (ZenPolicy) |
 
@@ -137,6 +145,16 @@ Her sürüm aynı anahtarla imzalanır; yeni sürüm eskisinin üzerine verileri
 - Bazı üreticiler (özellikle Xiaomi, Huawei, Oppo, Vivo) arka plan uygulamalarını sert kısıtlar; kurulum ekranındaki adımların tamamlanması önemlidir. Markaya özel ayar sayfaları telefon modeline ve yazılım sürümüne göre değişebilir; sayfa bulunamazsa uygulama bilgileri sayfası açılır.
 - Google hizmeti olmayan telefonlarda alana giriş birkaç dakika gecikebilir ve pil kullanımı biraz daha fazla olabilir.
 - Çok küçük alanlarda (birkaç metre) konum hassasiyeti nedeniyle gecikme olabilir.
+
+---
+
+## Sorun bildirme
+
+Bir hata bulursanız uygulamadaki **Ayarlar → Hata bildir** ekranını kullanın ya da bu sayfadaki **[Issues](../../issues)** bölümünden yeni bir kayıt açın.
+
+## Lisanslar
+
+Uygulamanın kullandığı açık kaynak yazılımların lisansları ve harita verilerinin kaynakları uygulama içinde **Ayarlar → Hakkında** ekranında yer alır. Harita verileri © [OpenStreetMap katkıda bulunanlar](https://www.openstreetmap.org/copyright).
 
 ---
 
